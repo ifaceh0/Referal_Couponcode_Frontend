@@ -58,6 +58,7 @@ import ReferralHub from "./home/ReferralHub";
 //import UserSignUp from "./pages/shopkeeper/signin/UserSignUp";
 
 import SsoLogin from "./pages/shopkeeper/signin/SsoLogin";
+import JoinQrPage from "./pages/shopkeeper/JoinQrPage";
 
 const App = () => {
   return (
@@ -132,6 +133,7 @@ const App = () => {
           <Route path="dashboard" element={<DashboardHome />} />
           <Route path="referral-codes" element={<ReferralCodes />} />
           <Route path="coupon-codes" element={<CouponCodes />} />
+          <Route path="join-customer" element={<JoinQrPage />} />
           <Route path="interaction-panel" element={<InteractionPanel />} />
           <Route path="subscription" element={<Subscription />} />
           <Route path="analytics" element={<Analytics />} />

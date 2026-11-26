@@ -381,7 +381,7 @@
 
 
 import React, { useState, useEffect } from "react";
-import { signupUser, checkUserStatus } from "../../../api/signin";
+import { signupUser, checkUserStatus, signupFromQr } from "../../../api/signin";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -427,6 +427,7 @@ const UserSignUp = () => {
   const [captchaText, setCaptchaText] = useState(generateCaptcha());
   const [userCaptchaInput, setUserCaptchaInput] = useState("");
   const [checkInProgress, setCheckInProgress] = useState(false);
+  const [joinToken, setJoinToken] = useState("");
 
   const navigate = useNavigate();
 
@@ -464,8 +465,17 @@ const UserSignUp = () => {
     return Object.keys(fieldErrors).length === 0;
   };
 
+  // const handleSignUpClick = () => {
+  //   if (!validateFields()) return;
+  //   setShowPopup(true);
+  // };
+
   const handleSignUpClick = () => {
     if (!validateFields()) return;
+    if (joinToken) {
+      submitQrSignup();
+      return;
+    }
     setShowPopup(true);
   };
 
@@ -511,10 +521,41 @@ const UserSignUp = () => {
     }
   };
 
+  const submitQrSignup = async () => {
+    const toastId = toast.loading("Signing up...", {
+      theme: "colored",
+      progressStyle: { background: "#7c3aed" },
+    });
+    try {
+      const responseMessage = await signupFromQr(formData, joinToken);
+      toast.update(toastId, {
+        render: responseMessage || "Signup successful! Redirecting...",
+        type: "success",
+        autoClose: 5000,
+        isLoading: false,
+      });
+      setTimeout(() => navigate("/signin"), 5000);
+    } catch (err) {
+      toast.update(toastId, {
+        render: err.message || "Signup failed. Please try again.",
+        type: "error",
+        autoClose: 5000,
+        isLoading: false,
+      });
+      setUserCaptchaInput("");
+      setCaptchaText(generateCaptcha());
+    }
+  };
+
   const refreshCaptcha = () => {
     setCaptchaText(generateCaptcha());
     setUserCaptchaInput("");
   };
+
+  useEffect(() => {
+    const token = new URLSearchParams(window.location.search).get("token");
+    if (token) setJoinToken(token);
+  }, []);
 
   return (
     <>
@@ -606,6 +647,12 @@ const UserSignUp = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-6 text-purple-600 text-center">
               Create Your Account
             </h2>
+
+            {joinToken && (
+              <p className="text-center text-sm text-purple-700 mb-4">
+                You are joining this shop. No code is required.
+              </p>
+            )}
             
             <InputField
               label="Name"
@@ -715,7 +762,7 @@ const UserSignUp = () => {
 
             <button
               onClick={handleSignUpClick}
-              className="bg-green-600 font-semibold text-white py-3 px-4 rounded-lg w-full mt-4 hover:bg-green-700 shadow-md transition"
+              className="bg-green-600 font-semibold text-white py-2 px-4 rounded-full w-full mt-4 hover:bg-green-700 shadow-md transition"
             >
               Sign Up
             </button>
@@ -728,10 +775,10 @@ const UserSignUp = () => {
       {showPopup && (
         <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50 p-4">
           <div className="bg-white p-6 rounded-xl shadow-2xl w-full max-w-sm">
-            <h3 className="text-xl font-bold mb-2 text-purple-700">Have a Referral Code?</h3>
-            <p className="text-xs text-gray-500 mb-4">Enter a friend's link code or a shop invitation token to unlock introductory perks. Leave blank if none.</p>
+            <h3 className="text-xl font-bold mb-2 text-purple-700">Enter Referral Code</h3>
+            <p className="text-xs text-gray-500 mb-4">Enter a friend's link code or a shop invitation token to unlock introductory perks.</p>
             <InputField
-              label="Referral Token (Optional)"
+              label="Referral Code"
               type="text"
               name="referralCode"
               value={referralCode}
@@ -739,7 +786,7 @@ const UserSignUp = () => {
             />
             <button
               onClick={handlePopupSubmit}
-              className="bg-blue-600 text-white font-semibold py-2.5 px-4 rounded-lg w-full mt-2 hover:bg-blue-700 shadow transition"
+              className="bg-blue-600 text-white font-semibold py-2 px-4 rounded-full w-full mt-2 hover:bg-blue-700 shadow transition"
             >
               Confirm & Complete Registration
             </button>
