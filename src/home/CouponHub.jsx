@@ -114,7 +114,7 @@ export default function CouponHub() {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
               <a
-                href="https://subscription-frontend-psi.vercel.app/subscription"
+                href="https://subscription.ifaceh.com/subscription"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
@@ -536,7 +536,7 @@ export default function CouponHub() {
 
           <div className="mt-8">
             <a
-              href="https://subscription-frontend-psi.vercel.app/subscription"
+              href="https://subscription.ifaceh.com/subscription"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-semibold shadow-lg shadow-orange-500/20 hover:shadow-xl transition-all duration-200"

@@ -177,7 +177,7 @@ export default function CompanyInfo() {
                 Launch Coupon Program
               </Link> */}
 
-              {/* <a  href="https://subscription-frontend-psi.vercel.app/subscription"
+              {/* <a  href="https://subscription.ifaceh.com/subscription"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center px-8 py-4 border border-gray-300 text-base font-bold rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-all"

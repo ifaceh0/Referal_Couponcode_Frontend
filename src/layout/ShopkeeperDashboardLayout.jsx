@@ -1,6 +1,22 @@
 import React, { useState,useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { FaBars, FaTimes, FaUser, FaCog, FaBell, FaQrcode, FaStore, FaEnvelope } from "react-icons/fa";
+import { FaBars,
+  FaTimes,
+  FaUser,
+  FaBell,
+  FaQrcode,
+  FaStore,
+  FaEnvelope,
+  FaTachometerAlt,
+  FaChartLine,
+  FaShareAlt,
+  FaTicketAlt,
+  FaComments,
+  FaHistory,
+  FaCreditCard,
+  FaCog,
+  FaUsers,
+  FaBolt, } from "react-icons/fa";
 import Cookies from "js-cookie";
 import { getCurrentUser } from '../api/signin';
 import { VITE_BACKEND_URL } from "../apiConfig";
@@ -79,6 +95,7 @@ const ShopkeeperDashboardLayout = ({ children }) => {
         ? "/shopkeeper/referrerdashboard"
         : "/shopkeeper/dashboard",
     label: "Dashboard",
+    icon: <FaTachometerAlt />,
     roles: ["SHOPKEEPER", "USER"],
   },
   //  {
@@ -89,30 +106,34 @@ const ShopkeeperDashboardLayout = ({ children }) => {
   {
     to: "/shopkeeper/shopkeeperownerdashboard",
     label: "Referral Dashboard",
+    icon: <FaChartLine />,
     roles: ["SHOPKEEPER"],
     appCondition: "Referral",
   },
   {
     to: "/shopkeeper/referral-codes",
     label: "Referral Codes",
+    icon: <FaShareAlt />,
     roles: ["SHOPKEEPER"],
     appCondition: "Referral",
   },
   {
     to: "/shopkeeper/coupon-codes",
     label: "Coupon Codes",
+    icon: <FaTicketAlt />,
     roles: ["SHOPKEEPER"],
     appCondition: "Coupon",
   },
   {
     to: "/shopkeeper/interaction-panel",
     label: "Interaction Panel",
-    icon: <FaQrcode />,
+    icon: <FaComments />,
     roles: ["SHOPKEEPER", "SHOP_EMPLOYEE"],
   },
   {
     to: "/shopkeeper/inactive-shops",
     label: "Work History",
+    icon: <FaHistory />,
     roles: ["SHOP_EMPLOYEE"],
   },
   {
@@ -129,6 +150,7 @@ const ShopkeeperDashboardLayout = ({ children }) => {
   {
     to: "/shopkeeper/subscription",
     label: "Subscription",
+    icon: <FaCreditCard />,
     roles: ["SHOPKEEPER"],
   },
   // {
@@ -139,12 +161,20 @@ const ShopkeeperDashboardLayout = ({ children }) => {
   {
     to: "/shopkeeper/settings",
     label: "Settings",
+    icon: <FaCog />,
     roles: ["SHOPKEEPER"],
   },
   {
     to: "/shopkeeper/employee",
     label: "Employee",
+    icon: <FaUsers />,
     roles: ["SHOPKEEPER"], // excluded from USER
+  },
+  {
+    to: "/shopkeeper/join-customer",
+    label: "Join Customer",
+    icon: <FaQrcode />,
+    roles: ["SHOPKEEPER"],
   },
   {
     to: "/contact",

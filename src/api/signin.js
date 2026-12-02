@@ -344,6 +344,26 @@ export const checkUserStatus = async (formData) => {
 };
 
 
+export const signupFromQr = async (formData, token) => {
+  const url = `${VITE_BACKEND_URL}/api/shopkeeper/join-register?token=${encodeURIComponent(token)}`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phoneNumber,
+      password: formData.password,
+    }),
+  });
 
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || "Signup failed. Please try again.");
+  }
+  return data.warning
+    ? `${data.message} ${data.warning}`
+    : data.message || "Signup successful!";
+};
   
 
