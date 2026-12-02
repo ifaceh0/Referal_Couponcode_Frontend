@@ -252,7 +252,7 @@ const navLinks = [
   { name: 'Referral', path: '/referral-hub' },
   { name: 'Coupon', path: '/coupon-hub' },
   { name: 'Features', path: '/features' },
-  { name: 'Subscription', path: 'https://subscription-frontend-psi.vercel.app/subscription' },
+  { name: 'Subscription', path: 'https://subscription.ifaceh.com/subscription' },
   { name: 'Resources', path: '/resources' },
   { name: 'Contact', path: '/contact' },
 ];
@@ -423,7 +423,7 @@ export default function Navbar() {
                           Shopkeeper
                         </Link> */}
                         <a 
-                          href="https://subscription-frontend-psi.vercel.app/subscription"
+                          href="https://subscription.ifaceh.com/subscription"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="block px-4 py-2 text-gray-700 hover:bg-gray-200"
@@ -547,7 +547,7 @@ export default function Navbar() {
                       Shopkeeper
                     </Link> */}
                     <a 
-                      href="https://subscription-frontend-psi.vercel.app/subscription"
+                      href="https://subscription.ifaceh.com/subscription"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block px-4 py-2 text-gray-700 hover:bg-gray-200"

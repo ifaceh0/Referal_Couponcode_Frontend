@@ -113,7 +113,7 @@ export default function ReferralHub() {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
               <a
-                href="https://subscription-frontend-psi.vercel.app/subscription"
+                href="https://subscription.ifaceh.com/subscription"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
@@ -459,7 +459,7 @@ export default function ReferralHub() {
 
           <div className="mt-8">
             <a
-              href="https://subscription-frontend-psi.vercel.app/subscription"
+              href="https://subscription.ifaceh.com/subscription"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/20 hover:shadow-xl transition-all duration-200"

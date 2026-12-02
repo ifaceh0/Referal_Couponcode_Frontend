@@ -23,7 +23,7 @@
 
 //   const isValidEmail = companyEmail && !companyEmail.includes("Not found") && !companyEmail.includes("Unable");
 //   const subscriptionUrl = isValidEmail
-//     ? `https://subscription-frontend-psi.vercel.app/subscription-dashboard?email=${encodeURIComponent(companyEmail)}`
+//     ? `https://subscription.ifaceh.com/subscription-dashboard?email=${encodeURIComponent(companyEmail)}`
 //     : "#";
 
 //   if (loading) {
